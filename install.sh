@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LICENSE_API_URL="${LICENSE_API_URL:-https://fictional-waffle-wrw96wvw7vxwfv9xq-8080.app.github.dev}"
+LICENSE_API_URL="${LICENSE_API_URL:-https://fictional-waffle-wrw96wvw7vxwfv9xq-8080.app.github.dev/}"
 LICENSE_API_KEY="${LICENSE_API_KEY:-Avq812uVYg0khvoBOI5rJGq7W1OYF3JcXvokntgKR-8uxrr2_8tbXg9WBQtOAn1G}"
-INSTALLER_COMMAND="${INSTALLER_COMMAND:-python3 <(curl -fsSL https://raw.githubusercontent.com/callmequartz3-lang/botedbot/refs/heads/main/script.sh)}"
+INSTALLER_COMMAND="${INSTALLER_COMMAND:-python3 <(curl -fsSL https://raw.githubusercontent.com/callmequartz3-lang/botedbot/refs/heads/main/script.sh}"
 
 if [[ "$LICENSE_API_URL" == *"licenses.example.com"* ]]; then
   echo "Configuration error: set LICENSE_API_URL first." >&2
@@ -11,6 +11,10 @@ if [[ "$LICENSE_API_URL" == *"licenses.example.com"* ]]; then
 fi
 if [[ -z "$LICENSE_API_KEY" ]]; then
   echo "Configuration error: set LICENSE_API_KEY first." >&2
+  exit 1
+fi
+if [[ -z "$INSTALLER_COMMAND" ]]; then
+  echo "Configuration error: set INSTALLER_COMMAND to your trusted theme installer command first." >&2
   exit 1
 fi
 if ! command -v curl >/dev/null 2>&1; then
