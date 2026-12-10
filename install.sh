@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LICENSE_API_URL="${LICENSE_API_URL:-https://licenses.example.com}"
+LICENSE_API_URL="${LICENSE_API_URL:-https://fictional-waffle-wrw96wvw7vxwfv9xq-8080.app.github.dev/}"
 LICENSE_API_KEY="${LICENSE_API_KEY:-}"
 INSTALLER_COMMAND="${INSTALLER_COMMAND:-bash <(curl -fsSL https://raw.githubusercontent.com/callmequartz3-lang/botedbot/refs/heads/main/script.sh)}"
 
