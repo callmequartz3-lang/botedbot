@@ -68,25 +68,25 @@ if [[ ! -f "$STATE_FILE" ]]; then
 
   ACTIVATION_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
   PAYLOAD="$(python3 -c 'import json,sys; print(json.dumps({"email":sys.argv[1],"key":sys.argv[2],"activation_token":sys.argv[3]}))' "$CUSTOMER_EMAIL" "$LICENSE_KEY" "$ACTIVATION_TOKEN")"
-  HTTP_STATUS="$(post_api "/licenses/activate" "$PAYLOAD")"
-  if [[ "$HTTP_STATUS" != "200" ]]; then
-    show_failure
-  fi
-
-  python3 - "$STATE_FILE" "$CUSTOMER_EMAIL" "$ACTIVATION_TOKEN" <<'PY'
+  TEMP_STATE_FILE="$STATE_FILE.tmp"
+  python3 - "$TEMP_STATE_FILE" "$CUSTOMER_EMAIL" "$ACTIVATION_TOKEN" <<'PY'
 import json
 import os
 import sys
 
 state_path, email, activation_token = sys.argv[1:]
-temporary_path = state_path + ".tmp"
-with open(temporary_path, "w", encoding="utf-8") as state_file:
+with open(state_path, "w", encoding="utf-8") as state_file:
     json.dump({"email": email, "activation_token": activation_token}, state_file)
     state_file.flush()
     os.fsync(state_file.fileno())
-os.replace(temporary_path, state_path)
 PY
-  chmod 600 "$STATE_FILE"
+  chmod 600 "$TEMP_STATE_FILE"
+  HTTP_STATUS="$(post_api "/licenses/activate" "$PAYLOAD")"
+  if [[ "$HTTP_STATUS" != "200" ]]; then
+    rm -f "$TEMP_STATE_FILE"
+    show_failure
+  fi
+  mv -f "$TEMP_STATE_FILE" "$STATE_FILE"
   echo "License activated and saved for this server."
 fi
 
